@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [0.7.8](https://github.com/constructive-io/kubernetesjs/compare/kubernetesjs@0.7.7...kubernetesjs@0.7.8) (2026-12-25)
+
+### Bug Fixes
+
+- **kubernetesjs:** resolve node:fs at runtime so browser bundles build ([fc68797](https://github.com/constructive-io/kubernetesjs/commit/fc6879793bcc802fce3ec5e352adf1dba0fee13b)), closes [#40](https://github.com/constructive-io/kubernetesjs/issues/40)
+
 ## [0.7.7](https://github.com/constructive-io/kubernetesjs/compare/kubernetesjs@0.7.6...kubernetesjs@0.7.7) (2026-02-25)
 
 **Note:** Version bump only for package kubernetesjs
