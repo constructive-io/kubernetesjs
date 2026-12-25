@@ -1,9 +1,7 @@
 'use client';
 
-import {
-  BradieAdapter,
-  createMultiProviderKit,
-  OllamaAdapter} from 'agentic-kit';
+import { Bradie } from '@agentic-kit/bradie';
+import { OllamaAdapter, stream } from '@agentic-kit/chat';
 import React, { KeyboardEvent,useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
@@ -79,17 +77,6 @@ export function AIChatAgentic({
   
   // Agent state
   const [currentProvider, setCurrentProvider] = useState<AgentProvider>('ollama');
-  const [agentKit] = useState(() => {
-    const kit = createMultiProviderKit();
-    kit.addProvider(new OllamaAdapter('http://localhost:11434'));
-    kit.addProvider(new BradieAdapter({
-      domain: 'http://localhost:3001',
-      onSystemMessage: () => {},
-      onAssistantReply: () => {}
-    }));
-    kit.setProvider('ollama');
-    return kit;
-  });
 
   const resizeRef = useRef<HTMLDivElement>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
@@ -122,12 +109,6 @@ export function AIChatAgentic({
     }
   }, [messages]);
 
-  // Handle provider change
-  const handleProviderChange = (provider: AgentProvider) => {
-    setCurrentProvider(provider);
-    agentKit.setProvider(provider);
-  };
-
   // Handle send message
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
@@ -149,18 +130,13 @@ export function AIChatAgentic({
     try {
       let fullResponse = '';
       
-      // Handle streaming
-      const onChunk = (chunk: string) => {
+      const appendChunk = (chunk: string) => {
         fullResponse += chunk;
         setStreamingMessage(fullResponse);
       };
 
-      // Generate response
-      await agentKit.generate(
-        {
-          model: 'mistral',
-          prompt: userMessage.content.toLowerCase().includes('hyperweb') 
-            ? `# Hyperweb Smart Contract Guide
+      const prompt = userMessage.content.toLowerCase().includes('hyperweb')
+        ? `# Hyperweb Smart Contract Guide
 
 ## Overview
 Hyperweb smart contracts are written in TypeScript and follow a specific class-based structure. Each contract must have a state interface and a main contract class.
@@ -225,13 +201,30 @@ export default class HelloWorldContract {
 
 ## User Query
 \`${userMessage.content}\``
-            : userMessage.content,
-          stream: true
-        },
-        { 
-          onChunk
+        : userMessage.content;
+
+      if (currentProvider === 'ollama') {
+        const model = new OllamaAdapter().createModel('mistral');
+        const response = stream(model, {
+          messages: [{ role: 'user', content: prompt, timestamp: userMessage.timestamp.getTime() }]
+        });
+        for await (const event of response) {
+          if (event.type === 'error') {
+            throw new Error(event.error.errorMessage || 'Ollama stream failed');
+          }
+          if (event.type === 'text_delta') {
+            appendChunk(event.delta);
+          }
         }
-      );
+      } else {
+        const client = new Bradie({
+          domain: 'http://localhost:3001',
+          onSystemMessage: () => {},
+          onAssistantReply: appendChunk
+        });
+        const requestId = await client.sendMessage(prompt);
+        await client.subscribeToResponse(requestId);
+      }
 
       // After streaming completes, create the final message
       if (fullResponse.trim()) {
@@ -350,7 +343,7 @@ export default class HelloWorldContract {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => handleProviderChange(currentProvider === 'ollama' ? 'bradie' : 'ollama')}>
+                <DropdownMenuItem onClick={() => setCurrentProvider(currentProvider === 'ollama' ? 'bradie' : 'ollama')}>
                   Switch to {currentProvider === 'ollama' ? 'Bradie' : 'Ollama'}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setShowTimestamps(!showTimestamps)}>
@@ -507,9 +500,8 @@ export default class HelloWorldContract {
         <AgentManagerAgentic
           isOpen={showAgentManager}
           onClose={() => setShowAgentManager(false)}
-          agentKit={agentKit}
           currentProvider={currentProvider}
-          onProviderChange={handleProviderChange}
+          onProviderChange={setCurrentProvider}
         />
       )}
     </>

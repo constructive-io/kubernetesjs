@@ -5,11 +5,6 @@ import { CreateBackupDialog } from '@/components/create-backup-dialog';
 
 import { render, screen, waitFor } from '../utils/test-utils';
 
-// Mock AgentProvider
-jest.mock('agentic-kit', () => ({
-  AgentProvider: ({ children }: { children: React.ReactNode }) => <div>{children}</div>
-}));
-
 describe('CreateBackupDialog', () => {
   const user = userEvent.setup();
   const mockOnOpenChange = jest.fn();

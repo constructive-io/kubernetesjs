@@ -61,9 +61,12 @@ importers:
 
   apps/ops-dashboard:
     dependencies:
-      "@agentic-kit/ollama":
+      "@agentic-kit/bradie":
         specifier: ^0.1.2
         version: 0.1.2(encoding@0.1.13)
+      "@agentic-kit/chat":
+        specifier: 1.20.3
+        version: 1.20.3
       "@ark-ui/react":
         specifier: ^5.0.1
         version: 5.30.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -136,9 +139,6 @@ importers:
       "@tanstack/react-query":
         specifier: ^5.29.0
         version: 5.79.2(react@18.3.1)
-      agentic-kit:
-        specifier: ^0.1.2
-        version: 0.1.2(encoding@0.1.13)
       buffer:
         specifier: ^6.0.3
         version: 6.0.3
@@ -482,16 +482,40 @@ packages:
         integrity: sha512-Elp+iwUx5rN5+Y8xLt5/GRoG20WGoDCQ/1Fb+1LiGtvwbDavuSk0jhD/eZdckHAuzcDzccnkv+rEjyWfRx18gg==,
       }
 
+  "@agentic-kit/anthropic@1.18.3":
+    resolution:
+      {
+        integrity: sha512-LHvEMlM7ePLaawBkO9jQFqHh7uoAvnMZDqMkbMhO3nmvt4Uv+DJgVdGZGTtCybtVeoHKiSXD1suVi4dZ908Q5g==,
+      }
+
   "@agentic-kit/bradie@0.1.2":
     resolution:
       {
         integrity: sha512-t9HkaRPd9T5m537YNctjhGIqRjM+IfSb1kuv5BOp5UEKQjcnbJrX/WNQhI5n6dbgyFqJDWL8AjEOXtAHRPWBGw==,
       }
 
-  "@agentic-kit/ollama@0.1.2":
+  "@agentic-kit/chat@1.20.3":
     resolution:
       {
-        integrity: sha512-eegaTzgjDRf4aq0ogGN85xTxBXSjhwdMZYFvdpWOuCNve2dUu79onQIeNjiT36Za4eMNBrz6GzgxzttTi5d+qw==,
+        integrity: sha512-iG4ZlX+W9Bt8CK7rJfaf5pv6OjGNktG9VgXF6wFe076vywmYehM5s74LrT8eDz4wlxdHTVGKzIhNMRLtP3UdAw==,
+      }
+
+  "@agentic-kit/ollama@2.16.3":
+    resolution:
+      {
+        integrity: sha512-X3hTO2ujnyUu3gmRL9yyrABbZ/rtH+DydwjLVBF/dzXkrYntzAIn/Za/9FBSMyZtfJXDdfQXQDGyoaccB/9buQ==,
+      }
+
+  "@agentic-kit/openai@1.18.3":
+    resolution:
+      {
+        integrity: sha512-pTihRJ/JoWRn+2NaWs5ZaRlX7UOb1+zFwByYvuLE5t/Kguyhr85/I2nrjVSJTP4exQ43IFc/xBEIdDyy52j8Qg==,
+      }
+
+  "@agentic-kit/protocol@1.18.3":
+    resolution:
+      {
+        integrity: sha512-v/oLuxtxhNwsbcwqcKfJ8ES8Ooacz1cYhWhu8kIqsLc5bpE/0UfW3BPXbQ3eZda9T4z/dZagXJjk5stxC3rDAQ==,
       }
 
   "@alloc/quick-lru@5.2.0":
@@ -4286,12 +4310,6 @@ packages:
         integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==,
       }
     engines: { node: ">= 14" }
-
-  agentic-kit@0.1.2:
-    resolution:
-      {
-        integrity: sha512-VnGdH2zmP6j+XC7z2bxm04+IZl72XT14AC8BqTWYAV02vrfomFEhv6bSvhPQcMEa60qUFaQsUAQyGVS6XWNe3w==,
-      }
 
   aggregate-error@3.1.0:
     resolution:
@@ -11692,17 +11710,32 @@ packages:
 snapshots:
   "@adobe/css-tools@4.4.4": {}
 
+  "@agentic-kit/anthropic@1.18.3":
+    dependencies:
+      "@agentic-kit/protocol": 1.18.3
+
   "@agentic-kit/bradie@0.1.2(encoding@0.1.13)":
     dependencies:
       cross-fetch: 4.1.0(encoding@0.1.13)
     transitivePeerDependencies:
       - encoding
 
-  "@agentic-kit/ollama@0.1.2(encoding@0.1.13)":
+  "@agentic-kit/chat@1.20.3":
     dependencies:
-      cross-fetch: 4.1.0(encoding@0.1.13)
-    transitivePeerDependencies:
-      - encoding
+      "@agentic-kit/anthropic": 1.18.3
+      "@agentic-kit/ollama": 2.16.3
+      "@agentic-kit/openai": 1.18.3
+      "@agentic-kit/protocol": 1.18.3
+
+  "@agentic-kit/ollama@2.16.3":
+    dependencies:
+      "@agentic-kit/protocol": 1.18.3
+
+  "@agentic-kit/openai@1.18.3":
+    dependencies:
+      "@agentic-kit/protocol": 1.18.3
+
+  "@agentic-kit/protocol@1.18.3": {}
 
   "@alloc/quick-lru@5.2.0": {}
 
@@ -14765,13 +14798,6 @@ snapshots:
   add-stream@1.0.0: {}
 
   agent-base@7.1.4: {}
-
-  agentic-kit@0.1.2(encoding@0.1.13):
-    dependencies:
-      "@agentic-kit/bradie": 0.1.2(encoding@0.1.13)
-      "@agentic-kit/ollama": 0.1.2(encoding@0.1.13)
-    transitivePeerDependencies:
-      - encoding
 
   aggregate-error@3.1.0:
     dependencies:

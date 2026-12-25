@@ -1,7 +1,6 @@
 'use client';
 
-import OllamaClient from '@agentic-kit/ollama';
-import { AgentKit } from 'agentic-kit';
+import { OllamaClient } from '@agentic-kit/chat';
 import {
   AlertCircle,
   Brain,
@@ -41,7 +40,6 @@ import type { AgentProvider } from './ai-chat-agentic';
 interface AgentManagerAgenticProps {
   isOpen: boolean
   onClose: () => void
-  agentKit: AgentKit
   currentProvider: AgentProvider
   onProviderChange: (provider: AgentProvider) => void
 }
@@ -49,7 +47,6 @@ interface AgentManagerAgenticProps {
 export function AgentManagerAgentic({ 
   isOpen, 
   onClose, 
-  agentKit, 
   currentProvider, 
   onProviderChange 
 }: AgentManagerAgenticProps) {
