@@ -60,8 +60,6 @@ The sidebar navigation is organized into collapsible sections:
 - `lucide-react` - Icon set used throughout the UI
 - `tailwindcss` & `tailwindcss-animate` - Utility-first styling and animations
 
-### new items
-use agentic-kit to switch between providers, these files have the info you need:
-- CLAUDE-agentic-kit.md
-- CLAUDE-bradie.md
-- CLAUDE-ollama.md
+### AI Chat
+
+See [dashboard AI chat](CLAUDE-agentic-kit.md) for Ollama streaming and Bradie.
