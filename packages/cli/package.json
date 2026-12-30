@@ -50,7 +50,7 @@
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
     "@types/minimist": "^1.2.5",
-    "makage": "^0.1.8"
+    "makage": "^0.8.3"
   },
   "dependencies": {
     "deepmerge": "^4.3.1",
